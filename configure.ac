@@ -549,6 +549,14 @@ AS_CASE([$host],
       internal_cflags="$gcc_warnings"],
     [common_cflags="-O"])])
 
+AS_CASE([$ocaml_cv_cc_vendor],
+  [gcc-[[3456789]]-*|gcc-1[[01234]]-*], [],
+  [gcc-*],
+    [mv bytecomp/bytelink.ml bytecomp/bytelink.ml.old
+    sed -e 's/compile_file/& ~opt:"-std=gnu17"/' bytecomp/bytelink.ml.old \
+      > bytecomp/bytelink.ml
+    internal_cflags="-std=gnu17 $internal_cflags"])
+
 internal_cppflags="-DCAML_NAME_SPACE $internal_cppflags"
 
 # Enable SSE2 on x86 mingw to avoid using 80-bit registers.
